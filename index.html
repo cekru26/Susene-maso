@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9b2d30">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Kalkulačka sušení masa</title>
+<style>
+:root{--bg:#f6efe6;--card:#fffaf3;--text:#3a2420;--muted:#7a6258;--accent:#9b2d30;--accent2:#c9a063;--line:#e3d3c0;--ok:#2f7d4f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1412;--card:#2a1c19;--text:#f3e6da;--muted:#b49a8d;--accent:#e0676a;--accent2:#d4a866;--line:#4a3530;--ok:#6cc58d}}
+:root[data-theme="dark"]{--bg:#1d1412;--card:#2a1c19;--text:#f3e6da;--muted:#b49a8d;--accent:#e0676a;--accent2:#d4a866;--line:#4a3530;--ok:#6cc58d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:520px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:1.5rem;margin:6px 0 2px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 8px;font-size:.95rem}
+.hero{display:block;margin:0 auto;max-width:100%;height:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+label:first-child{margin-top:0}
+.row{display:flex;gap:8px;align-items:center}
+input[type=number]{flex:1;width:100%;font-size:1.3rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+input[type=number]:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.unit{color:var(--muted);min-width:24px}
+input[type=range]{width:100%;accent-color:var(--accent);margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:5px 12px;font-size:.9rem;cursor:pointer}
+.chips button:hover{border-color:var(--accent)}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.result{text-align:center;background:linear-gradient(135deg,var(--accent),#6e1d22);color:#fff;border:none}
+.result .big{font-size:2.6rem;font-weight:700;margin:2px 0}
+.result small{opacity:.85}
+.hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.status{margin-top:10px;font-weight:600}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--accent2);transition:width .3s}
+.done{color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+<svg class="hero" viewBox="0 0 320 190" width="320" role="img" aria-label="Visící sušená uzenina">
+  <rect x="20" y="14" width="280" height="8" rx="4" fill="#8a5a36"/>
+  <path d="M110 22 V52 M210 22 V52" stroke="#c9a063" stroke-width="3" fill="none"/>
+  <g>
+    <rect x="60" y="48" width="200" height="52" rx="26" fill="#8e3a34"/>
+    <rect x="60" y="48" width="200" height="22" rx="11" fill="#a94a42" opacity=".6"/>
+    <circle cx="95" cy="68" r="5" fill="#f1dfd0"/><circle cx="130" cy="82" r="4" fill="#f1dfd0"/>
+    <circle cx="165" cy="64" r="5" fill="#f1dfd0"/><circle cx="195" cy="84" r="4" fill="#f1dfd0"/>
+    <circle cx="225" cy="68" r="5" fill="#f1dfd0"/><circle cx="110" cy="90" r="3" fill="#e6c9b5"/>
+    <circle cx="180" cy="90" r="3" fill="#e6c9b5"/>
+    <path d="M60 74 Q120 66 160 76 T260 74" stroke="#d9c3a0" stroke-width="2" fill="none" opacity=".7"/>
+  </g>
+  <g transform="translate(120 130)">
+    <circle cx="40" cy="22" r="22" fill="#7e2f2b"/><circle cx="40" cy="22" r="19" fill="#b2504a"/>
+    <circle cx="32" cy="16" r="4" fill="#f4e3d4"/><circle cx="46" cy="26" r="4" fill="#f4e3d4"/>
+    <circle cx="36" cy="30" r="3" fill="#f4e3d4"/><circle cx="48" cy="14" r="3" fill="#f4e3d4"/>
+    <circle cx="40" cy="22" r="22" fill="none" stroke="#ede0cf" stroke-width="3"/>
+  </g>
+  <circle cx="230" cy="150" r="4" fill="#9b8f3a"/><path d="M226 146 q-6 -8 2 -12 q4 6 -2 12z" fill="#5f8a4a"/>
+  <path d="M244 152 q10 -10 18 0" stroke="#c9a063" stroke-width="2" fill="none"/>
+</svg>
+<h1>Kalkulačka sušení masa</h1>
+<p class="sub">Kolik má maso vážit, až bude hotové</p>
+
+<div class="card">
+  <label>Druh masa</label>
+  <div class="chips" id="types"></div>
+  <p class="hint">Orientační hodnoty úbytku, upravte podle svého receptu.</p>
+  <label for="w0">Váha před sušením</label>
+  <div class="row"><input id="w0" type="number" inputmode="decimal" min="0" step="any" placeholder="např. 1000"><span class="unit">g</span></div>
+
+  <label for="p">Požadovaný úbytek: <span id="pv">30</span> %</label>
+  <input id="pr" type="range" min="5" max="60" step="1" value="30" aria-label="Úbytek v procentech">
+  <div class="row" style="margin-top:8px"><input id="p" type="number" inputmode="decimal" min="0" max="99" step="any" value="30"><span class="unit">%</span></div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="card result" aria-live="polite">
+  <small>Cílová váha po sušení</small>
+  <div class="big" id="target">–</div>
+  <small id="loss">Zadejte váhu masa</small>
+</div>
+
+<div class="card">
+  <label for="wn">Kontrola: aktuální váha</label>
+  <div class="row"><input id="wn" type="number" inputmode="decimal" min="0" step="any" placeholder="zvažte maso teď"><span class="unit">g</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="status" id="status">Zatím nic zadáno.</div>
+  <p class="hint">Vypočítá, kolik % už maso ztratilo a kolik gramů ještě zbývá.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("cs-CZ",{maximumFractionDigits:1});
+[20,25,30,35,40].forEach(v=>{const b=document.createElement("button");b.textContent=v+" %";b.onclick=()=>{$("p").value=v;update()};$("chips").appendChild(b)});
+let activeType=null;
+const TYPES=[["Fuet",35],["Pršut",35],["Panceta",30],["Klobása",30],["Coppa",35]];
+TYPES.forEach(([n,v])=>{const b=document.createElement("button");b.textContent=n+" · "+v+" %";b.dataset.v=v;b.onclick=()=>{activeType=b;$("p").value=v;update()};$("types").appendChild(b)});
+$("pr").oninput=()=>{$("p").value=$("pr").value;update()};
+function update(){
+  [...$("types").children].forEach(c=>c.classList.toggle("on",c===activeType&&+c.dataset.v===parseFloat($("p").value)));
+  const w0=parseFloat($("w0").value),p=parseFloat($("p").value),wn=parseFloat($("wn").value);
+  $("pv").textContent=isNaN(p)?"–":fmt(p);
+  if(p>=5&&p<=60)$("pr").value=p;
+  const okP=!isNaN(p)&&p>=0&&p<100;
+  if(!(w0>0)||!okP){$("target").textContent="–";$("loss").textContent="Zadejte váhu masa";$("status").textContent="Zatím nic zadáno.";$("status").className="status";$("bar").style.width="0";return}
+  const t=w0*(1-p/100),lossG=w0-t;
+  $("target").textContent=fmt(Math.round(t*10)/10)+" g";
+  $("loss").textContent="musí se odpařit "+fmt(Math.round(lossG*10)/10)+" g ("+fmt(p)+" %)";
+  if(!(wn>0)){$("status").textContent="Zadejte aktuální váhu pro kontrolu.";$("status").className="status";$("bar").style.width="0";return}
+  const cur=(1-wn/w0)*100,prog=Math.max(0,Math.min(100,cur/p*100));
+  $("bar").style.width=prog+"%";
+  if(wn<=t){$("status").innerHTML="Hotovo! Úbytek "+fmt(Math.round(cur*10)/10)+" %.";$("status").className="status done"}
+  else{$("status").textContent="Zatím "+fmt(Math.round(cur*10)/10)+" %, zbývá ještě "+fmt(Math.round((wn-t)*10)/10)+" g.";$("status").className="status"}
+}
+["w0","p","wn"].forEach(id=>$(id).addEventListener("input",update));
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
